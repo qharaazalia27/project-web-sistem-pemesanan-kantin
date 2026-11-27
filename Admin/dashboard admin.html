@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin - Canteen Go</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f7f7f7;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:white;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:25px;
+    box-shadow:2px 0 10px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:40px;
+}
+
+.orange{
+    color:#f47721;
+}
+
+.menu a{
+    display:block;
+    text-decoration:none;
+    color:#333;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:8px;
+}
+
+.menu a:hover{
+    background:#fff0e5;
+    color:#f47721;
+}
+
+/* MAIN CONTENT */
+
+.main{
+    margin-left:270px;
+    padding:30px;
+}
+
+.header{
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:32px;
+}
+
+/* CARD */
+
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:250px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.card h2{
+    color:#f47721;
+    margin-bottom:10px;
+}
+
+/* TABLE */
+
+.table-box{
+    background:white;
+    margin-top:30px;
+    padding:20px;
+    border-radius:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#f47721;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+}
+
+.status{
+    background:#d4edda;
+    color:green;
+    padding:5px 10px;
+    border-radius:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        🍴 <span class="orange">Canteen</span> Go
+    </div>
+
+    <div class="menu">
+
+        <a href="#">🏠 Dashboard</a>
+
+        <a href="kelola-menu.html">
+            🍽 Kelola Menu
+        </a>
+
+        <a href="#">
+            📦 Pesanan
+        </a>
+
+        <a href="login.html">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="header">
+        <h1>Dashboard Admin</h1>
+        <p>Selamat datang di sistem kantin.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>25</h2>
+            <p>Total Pesanan</p>
+        </div>
+
+        <div class="card">
+            <h2>Rp 450.000</h2>
+            <p>Total Pendapatan</p>
+        </div>
+
+        <div class="card">
+            <h2>12</h2>
+            <p>Menu Tersedia</p>
+        </div>
+
+    </div>
+
+    <div class="table-box">
+
+        <h2>Pesanan Terbaru</h2>
+
+        <br>
+
+        <table>
+
+            <tr>
+                <th>Nama</th>
+                <th>Menu</th>
+                <th>Total</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>Andi</td>
+                <td>Ayam Geprek</td>
+                <td>Rp15.000</td>
+                <td>
+                    <span class="status">
+                        Selesai
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Siti</td>
+                <td>Bakso</td>
+                <td>Rp13.000</td>
+                <td>
+                    <span class="status">
+                        Selesai
+                    </span>
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

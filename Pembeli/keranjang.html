@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keranjang - Canteen Go</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f7f7f7;
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.item{
+    background:white;
+    padding:20px;
+    margin-bottom:15px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    display:flex;
+    justify-content:space-between;
+}
+
+.total{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    background:#f47721;
+    color:white;
+    padding:12px 20px;
+    border-radius:8px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🛒 Keranjang</h1>
+
+    <div class="item">
+        <span>Nasi Ayam Geprek</span>
+        <span>Rp15.000</span>
+    </div>
+
+    <div class="item">
+        <span>Es Teh Manis</span>
+        <span>Rp5.000</span>
+    </div>
+
+    <div class="total">
+        Total : Rp20.000
+    </div>
+
+    <a href="checkout.html" class="btn">
+        Checkout
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Canteen Go</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f7f7f7;
+}
+
+.container{
+    max-width:600px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+}
+
+input, textarea{
+
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:18px;
+
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#f47721;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Checkout</h1>
+
+    <form action="pesanan-berhasil.html">
+
+        <label>Nama Pembeli</label>
+
+        <input
+        type="text"
+        placeholder="Masukkan Nama"
+        required>
+
+        <label>Nomor Meja</label>
+
+        <input
+        type="text"
+        placeholder="Contoh:2"
+        required>
+
+        <label>Catatan Pesanan</label>
+
+        <textarea rows="4"></textarea>
+
+        <button type="submit">
+            Pesan Sekarang
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
