@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bantuan - Canteen Go</title>
+
+    <style>
+        * {
+            margin:ssss 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #333;
+        }
+
+        nav {
+            min-height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 7%;
+            border-bottom: 1px solid #f1e8df;
+            box-shadow: 0 2px 10px rgba(0,0,0,.04);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .orange {
+            color: #f47721;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #f47721;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .hero small {
+            color: #f47721;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .line {
+            width: 55px;
+            height: 4px;
+            background: #f47721;
+            margin: 15px auto;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 88%;
+            margin: 15px auto 60px;
+        }
+
+        .intro {
+            background: #fff0e2;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .intro h2 {
+            color: #d96112;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #66584e;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .step-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid #f1e8df;
+            box-shadow: 0 4px 14px rgba(80,50,20,.05);
+        }
+
+        .step-number {
+            width: 38px;
+            height: 38px;
+            background: #fff0e2;
+            color: #f47721;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            margin-bottom: 13px;
+        }
+
+        .step-card h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .step-card p {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.7;
+        }
+
+        .faq {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #f1e8df;
+            margin-bottom: 30px;
+        }
+
+        .faq-item {
+            padding: 17px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .faq-item p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .contact {
+            background: #34271f;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+        }
+
+        .contact h2 {
+            margin-bottom: 12px;
+        }
+
+        .contact p {
+            color: #eee;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .menu-button {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 22px;
+            background: #f47721;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .menu-button:hover {
+            background: #d96112;
+        }
+
+        footer {
+            background: #34271f;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 0 4%;
+            }
+
+            nav ul {
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            🍴 <span class="orange">Canteen</span> Go
+        </div>
+
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="bantuan.html" class="active">Bantuan</a></li>
+            <li><a href="keranjang.html">🛒</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <small>PUSAT INFORMASI</small>
+        <h1>Butuh Bantuan?</h1>
+        <div class="line"></div>
+        <p>Temukan panduan mudah untuk memesan makanan melalui Canteen Go.</p>
+    </section>
+
+    <main class="container">
+
+        <div class="intro">
+            <h2>Selamat Datang di Canteen Go!</h2>
+            <p>
+                Canteen Go membantu kamu memesan makanan dan minuman
+                kantin dengan lebih mudah. Ikuti langkah-langkah berikut
+                untuk melakukan pemesanan.
+            </p>
+        </div>
+
+        <h2 class="section-title">Cara Melakukan Pemesanan</h2>
+
+        <div class="steps">
+
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Pilih Menu</h3>
+                <p>
+                    Buka halaman Menu, kemudian pilih makanan atau
+                    minuman yang ingin kamu pesan dengan menekan
+                    tombol Tambah.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Periksa Keranjang</h3>
+                <p>
+                    Buka ikon keranjang untuk melihat daftar makanan,
+                    mengubah jumlah pesanan, dan memeriksa total harga.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Isi Data Pembeli</h3>
+                <p>
+                    Lanjutkan ke halaman Checkout. Masukkan nama,
+                    nomor meja, dan catatan tambahan jika diperlukan.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>Konfirmasi Pesanan</h3>
+                <p>
+                    Periksa kembali pesanan dan tekan tombol
+                    Pesan Sekarang untuk mengirimkan pesananmu.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">5</div>
+                <h3>Tunggu Pesanan</h3>
+                <p>
+                    Setelah pesanan berhasil dibuat, ikuti informasi
+                    pada halaman konfirmasi pesanan.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">6</div>
+                <h3>Ambil Pesanan</h3>
+                <p>
+                    Datang ke kantin untuk mengambil makanan yang
+                    telah kamu pesan sesuai informasi dari penjual.
+                </p>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">Pertanyaan Umum (FAQ)</h2>
+
+        <div class="faq">
+
+            <div class="faq-item">
+                <h3>1. Bagaimana cara menambahkan makanan?</h3>
+                <p>
+                    Pilih menu yang diinginkan, lalu tekan tombol
+                    Tambah. Menu tersebut akan masuk ke keranjang.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>2. Apakah saya bisa memesan lebih dari satu menu?</h3>
+                <p>
+                    Ya. Kamu bisa memilih beberapa jenis makanan
+                    dan minuman sekaligus sebelum melakukan checkout.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>3. Apakah saya harus mengisi nama pembeli?</h3>
+                <p>
+                    Ya. Nama pembeli diperlukan agar penjual dapat
+                    mengetahui siapa yang melakukan pemesanan.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>4. Apakah makanan diantar ke meja?</h3>
+                <p>
+                    Tidak. Pesanan menggunakan sistem ambil sendiri
+                    di kantin.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>5. Bagaimana jika saya salah memilih menu?</h3>
+                <p>
+                    Periksa kembali isi keranjang sebelum checkout.
+                    Kamu dapat mengubah jumlah atau menghapus menu
+                    melalui halaman keranjang.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="contact">
+            <h2>Masih Ada Pertanyaan?</h2>
+            <p>
+                Jika mengalami kendala saat melakukan pemesanan,
+                silakan tanyakan langsung kepada pihak kantin.
+            </p>
+
+            <a href="menu.html" class="menu-button">
+                Lihat Menu Sekarang
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Canteen Go. Pesan makanan jadi lebih mudah!
+    </footer>
+
+</body>
+</html>

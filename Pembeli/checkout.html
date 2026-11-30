@@ -1,82 +1,354 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Checkout - Canteen Go</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Canteen Go</title>
 
-<style>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-body{
-    font-family:Arial,sans-serif;
-    background:#f7f7f7;
-}
+        body {
+            background: #fffaf5;
+            color: #333;
+        }
 
-.container{
-    max-width:600px;
-    margin:50px auto;
-    background:white;
-    padding:30px;
-    border-radius:15px;
-}
+        nav {
+            min-height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 7%;
+            border-bottom: 1px solid #f1e8df;
+            box-shadow: 0 2px 10px rgba(0,0,0,.04);
+        }
 
-input, textarea{
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
 
-    width:100%;
-    padding:12px;
-    margin-top:8px;
-    margin-bottom:18px;
+        .orange {
+            color: #f47721;
+        }
 
-    border:1px solid #ddd;
-    border-radius:8px;
-}
+        nav ul {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 28px;
+        }
 
-button{
-    width:100%;
-    padding:14px;
-    background:#f47721;
-    color:white;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-}
+        nav a {
+            text-decoration: none;
+            color: #444;
+            font-size: 14px;
+            font-weight: 600;
+        }
 
-</style>
+        nav a:hover {
+            color: #f47721;
+        }
 
+        .page-title {
+            text-align: center;
+            padding: 40px 20px 15px;
+        }
+
+        .page-title h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 25px auto 55px;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(80,50,20,.08);
+            border: 1px solid #f4eee8;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .ringkasan {
+            background: #fff8f1;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item span:last-child {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .total {
+            border-top: 1px dashed #e5cdb8;
+            padding-top: 16px;
+            margin-top: 18px;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .total span:last-child {
+            color: #f47721;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #e5ded7;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #f47721;
+            box-shadow: 0 0 0 3px rgba(244,119,33,.1);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .button-submit {
+            width: 100%;
+            padding: 14px;
+            background: #f47721;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .button-submit:hover {
+            background: #d96112;
+        }
+
+        .kosong {
+            color: #777;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #f47721;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #34271f;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 0 4%;
+            }
+
+            nav ul {
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .container {
+                width: 92%;
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<div class="container">
+    <nav>
+        <div class="logo">
+            🍴 <span class="orange">Canteen</span> Go
+        </div>
 
-    <h1>Checkout</h1>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="bantuan.html">Bantuan</a></li>
+            <li><a href="keranjang.html">🛒</a></li>
+        </ul>
+    </nav>
 
-    <form action="pesanan-berhasil.html">
+    <section class="page-title">
+        <h1>Checkout Pesanan</h1>
+        <p>Periksa pesananmu dan lengkapi data pembelian.</p>
+    </section>
 
-        <label>Nama Pembeli</label>
+    <div class="container">
 
-        <input
-        type="text"
-        placeholder="Masukkan Nama"
-        required>
+        <h3 class="section-title">Ringkasan Pesanan</h3>
 
-        <label>Nomor Meja</label>
+        <div class="ringkasan">
+            <div id="daftarPesanan"></div>
 
-        <input
-        type="text"
-        placeholder="Contoh:2"
-        required>
+            <div class="total">
+                <span>Total Pembayaran</span>
+                <span id="totalHarga">Rp0</span>
+            </div>
+        </div>
 
-        <label>Catatan Pesanan</label>
+        <h3 class="section-title">Data Pembeli</h3>
 
-        <textarea rows="4"></textarea>
+        <form id="formCheckout">
 
-        <button type="submit">
-            Pesan Sekarang
-        </button>
+            <label for="nama">Nama Pembeli</label>
+            <input
+                type="text"
+                id="nama"
+                placeholder="Masukkan nama kamu"
+                required
+            >
 
-    </form>
+            <label for="meja">Nomor Meja</label>
+            <input
+                type="text"
+                id="meja"
+                placeholder="Contoh: 2"
+                required
+            >
 
-</div>
+            <label for="catatan">Catatan Pesanan</label>
+            <textarea
+                id="catatan"
+                rows="4"
+                placeholder="Contoh: Tidak pakai sambal (opsional)"
+            ></textarea>
+
+            <button type="submit" class="button-submit">
+                Pesan Sekarang
+            </button>
+
+        </form>
+
+        <a href="menu.html" class="back-link">← Kembali ke Menu</a>
+
+    </div>
+
+    <footer>
+        © 2026 Canteen Go. Pesan makanan jadi lebih mudah!
+    </footer>
+
+    <script>
+        let keranjang = JSON.parse(localStorage.getItem("keranjang")) || [];
+        let total = 0;
+
+        function tampilkanPesanan() {
+            const daftar = document.getElementById("daftarPesanan");
+            const totalElement = document.getElementById("totalHarga");
+            const form = document.getElementById("formCheckout");
+
+            daftar.innerHTML = "";
+            total = 0;
+
+            if (keranjang.length === 0) {
+                daftar.innerHTML =
+                    '<div class="kosong">Keranjang masih kosong. Silakan pilih menu terlebih dahulu.</div>';
+
+                totalElement.textContent = "Rp0";
+                form.style.display = "none";
+                return;
+            }
+
+            keranjang.forEach(item => {
+                let subtotal = Number(item.harga) * Number(item.jumlah);
+                total += subtotal;
+
+                daftar.innerHTML += `
+                    <div class="item">
+                        <span>${item.nama} (${item.jumlah}x)</span>
+                        <span>Rp${subtotal.toLocaleString("id-ID")}</span>
+                    </div>
+                `;
+            });
+
+            totalElement.textContent = "Rp" + total.toLocaleString("id-ID");
+        }
+
+        tampilkanPesanan();
+
+        document.getElementById("formCheckout").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (keranjang.length === 0) {
+                alert("Keranjang masih kosong!");
+                return;
+            }
+
+            const pesanan = {
+                nama: document.getElementById("nama").value,
+                meja: document.getElementById("meja").value,
+                catatan: document.getElementById("catatan").value,
+                items: keranjang,
+                total: total
+            };
+
+            localStorage.setItem("pesananTerakhir", JSON.stringify(pesanan));
+            localStorage.removeItem("keranjang");
+
+            window.location.href = "pesanan-berhasil.html";
+        });
+    </script>
 
 </body>
 </html>

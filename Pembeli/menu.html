@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -14,23 +15,24 @@
         }
 
         body {
-            background: #f7f7f7;
-            color: #222;
+            background: #fffaf5;
+            color: #333;
         }
 
-        /* Navbar */
+
         nav {
-            height: 70px;
+            min-height: 70px;
             background: white;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 60px;
-            border-bottom: 1px solid #eee;
+            padding: 0 7%;
+            border-bottom: 1px solid #f1e8df;
+            box-shadow: 0 2px 10px rgba(0,0,0,.04);
         }
 
         .logo {
-            font-size: 20px;
+            font-size: 22px;
             font-weight: bold;
         }
 
@@ -42,112 +44,161 @@
             display: flex;
             align-items: center;
             list-style: none;
-            gap: 30px;
+            gap: 28px;
         }
 
-        nav ul li a {
+        nav a {
             text-decoration: none;
-            color: #222;
+            color: #444;
             font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
         }
 
-        nav ul li a:hover {
+        nav a:hover,
+        nav a.active {
             color: #f47721;
         }
 
-        /* Judul */
-        .title {
-            text-align: center;
-            margin: 35px 0;
+        .cart-link {
+            font-size: 20px;
         }
 
-        .title h1 {
-            font-size: 32px;
+        .hero {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .hero small {
+            color: #f47721;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #777;
+            font-size: 15px;
         }
 
         .line {
-            width: 40px;
+            width: 55px;
             height: 4px;
             background: #f47721;
-            margin: 12px auto;
-            border-radius: 5px;
+            margin: 15px auto;
+            border-radius: 10px;
         }
 
-        /* Daftar Menu */
+
         .menu-container {
-            width: 85%;
-            max-width: 1000px;
-            margin: auto;
+            width: 86%;
+            max-width: 1100px;
+            margin: 10px auto 60px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            padding-bottom: 40px;
+            gap: 25px;
         }
 
         .card {
             background: white;
-            border-radius: 12px;
-            padding: 12px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-            transition: 0.3s;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 5px 18px rgba(80,50,20,.08);
+            transition: .25s;
+            border: 1px solid #f4eee8;
         }
 
         .card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(80,50,20,.13);
         }
 
         .food-image {
             width: 100%;
-            height: 140px;
+            height: 175px;
             overflow: hidden;
-            border-radius: 10px;
-            margin-bottom: 12px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background: #f5eee7;
         }
 
         .food-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: .3s;
+        }
+
+        .card:hover .food-image img {
+            transform: scale(1.04);
         }
 
         .card h3 {
-            font-size: 16px;
-            margin-bottom: 10px;
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
         }
 
         .price {
             color: #f47721;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: bold;
         }
 
-        button {
-            float: right;
+        .add-button {
             background: #f47721;
             color: white;
             border: none;
-            padding: 8px 14px;
-            border-radius: 18px;
+            padding: 9px 15px;
+            border-radius: 20px;
             cursor: pointer;
-            margin-top: -25px;
+            font-weight: bold;
+            transition: .2s;
         }
 
-        button:hover {
+        .add-button:hover {
             background: #d96112;
+        }
+
+        footer {
+            background: #34271f;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
         }
 
         @media (max-width: 700px) {
             nav {
-                padding: 0 20px;
+                padding: 0 4%;
             }
 
             nav ul {
-                gap: 12px;
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 12px;
             }
 
             .menu-container {
                 grid-template-columns: repeat(2, 1fr);
                 width: 92%;
+                gap: 15px;
+            }
+
+            .food-image {
+                height: 140px;
             }
         }
 
@@ -155,13 +206,17 @@
             .menu-container {
                 grid-template-columns: 1fr;
             }
+
+            .hero h1 {
+                font-size: 28px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Navbar -->
+
     <nav>
         <div class="logo">
             🍴 <span class="orange">Canteen</span> Go
@@ -169,77 +224,116 @@
 
         <ul>
             <li><a href="index.html">Beranda</a></li>
-            <li><a href="menu.html" class="orange">Menu</a></li>
-            <li><a href="#">Tentang</a></li>
-            <li><a href="keranjang.html">🛒</a></li>
+            <li><a href="menu.html" class="active">Menu</a></li>
+            <li><a href="bantuan.html">Bantuan</a></li>
+            <li><a href="keranjang.html" class="cart-link">🛒</a></li>
         </ul>
     </nav>
 
-    <!-- Judul -->
-    <div class="title">
+    <section class="hero">
+        <small>MAKAN ENAK, PESAN MUDAH</small>
         <h1>Menu Kantin</h1>
         <div class="line"></div>
-        <p>Pilih makanan dan minuman favoritmu.</p>
-    </div>
+        <p>Pilih makanan dan minuman favoritmu hari ini!</p>
+    </section>
 
-    <!-- Daftar Menu -->
+
+
     <div class="menu-container">
 
         <div class="card">
             <div class="food-image">
-                <img src="images/ayam geprek.jpg" alt="Ayam Geprek">
+                <img src="../images/ayam geprek.jpg" alt="Ayam Geprek">
             </div>
             <h3>Nasi Ayam Geprek</h3>
-            <p class="price">Rp 15.000</p>
-            <button>Tambah</button>
+            <div class="card-bottom">
+                <p class="price">Rp 15.000</p>
+                <button class="add-button" onclick="tambahKeranjang('Nasi Ayam Geprek', 15000)">+ Tambah</button>
+            </div>
         </div>
 
         <div class="card">
             <div class="food-image">
-                <img src="images/mie goreng.jpg" alt="Mie Goreng">
+                <img src="../images/mie goreng.jpg" alt="Mie Goreng">
             </div>
             <h3>Mie Goreng</h3>
-            <p class="price">Rp 12.000</p>
-            <button>Tambah</button>
+            <div class="card-bottom">
+                <p class="price">Rp 12.000</p>
+                <button class="add-button" onclick="tambahKeranjang('Mie Goreng', 12000)">+ Tambah</button>
+            </div>
         </div>
 
         <div class="card">
             <div class="food-image">
-                <img src="images/bakso.jpeg" alt="Bakso">
+                <img src="../images/bakso.jpeg" alt="Bakso">
             </div>
             <h3>Bakso</h3>
-            <p class="price">Rp 13.000</p>
-            <button>Tambah</button>
+            <div class="card-bottom">
+                <p class="price">Rp 13.000</p>
+                <button class="add-button" onclick="tambahKeranjang('Bakso', 13000)">+ Tambah</button>
+            </div>
         </div>
 
         <div class="card">
             <div class="food-image">
-                <img src="images/nasi goreng.jpg" alt="Nasi Goreng">
+                <img src="../images/nasi goreng.jpg" alt="Nasi Goreng">
             </div>
             <h3>Nasi Goreng</h3>
-            <p class="price">Rp 12.000</p>
-            <button>Tambah</button>
+            <div class="card-bottom">
+                <p class="price">Rp 12.000</p>
+                <button class="add-button" onclick="tambahKeranjang('Nasi Goreng', 12000)">+ Tambah</button>
+            </div>
         </div>
 
         <div class="card">
             <div class="food-image">
-                <img src="images/es teh.jpeg" alt="Es Teh Manis">
+                <img src="../images/es teh.jpeg" alt="Es Teh Manis">
             </div>
             <h3>Es Teh Manis</h3>
-            <p class="price">Rp 5.000</p>
-            <button>Tambah</button>
+            <div class="card-bottom">
+                <p class="price">Rp 5.000</p>
+                <button class="add-button" onclick="tambahKeranjang('Es Teh Manis', 5000)">+ Tambah</button>
+            </div>
         </div>
 
         <div class="card">
             <div class="food-image">
-                <img src="images/ES-JERUK-murni.jpg" alt="Es Jeruk">
+                <img src="../images/ES-JERUK-murni.jpg" alt="Es Jeruk">
             </div>
             <h3>Es Jeruk</h3>
-            <p class="price">Rp 7.000</p>
-            <button>Tambah</button>
+            <div class="card-bottom">
+                <p class="price">Rp 7.000</p>
+                <button class="add-button" onclick="tambahKeranjang('Es Jeruk', 7000)">+ Tambah</button>
+            </div>
         </div>
 
     </div>
+
+    <footer>
+        © 2026 Canteen Go. Pesan makanan jadi lebih mudah!
+    </footer>
+
+    <script>
+        function tambahKeranjang(nama, harga) {
+            let keranjang = JSON.parse(localStorage.getItem("keranjang")) || [];
+
+            let itemAda = keranjang.find(item => item.nama === nama);
+
+            if (itemAda) {
+                itemAda.jumlah++;
+            } else {
+                keranjang.push({
+                    nama: nama,
+                    harga: harga,
+                    jumlah: 1
+                });
+            }
+
+            localStorage.setItem("keranjang", JSON.stringify(keranjang));
+
+            alert(nama + " berhasil ditambahkan ke keranjang!");
+        }
+    </script>
 
 </body>
 </html>

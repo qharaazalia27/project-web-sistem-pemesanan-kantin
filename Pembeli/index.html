@@ -1,164 +1,435 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Canteen Go</title>
+    <title>Canteen Go - Pesan Makanan Jadi Mudah</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+        }
+
+        :root {
+            --orange: #f47721;
+            --orange-dark: #dc6215;
+            --cream: #fff8f1;
+            --dark: #292929;
+            --gray: #777;
         }
 
         body {
-            background: #fffaf6;
-            color: #292929;
+            font-family: 'Nunito', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
         }
 
-        /* Navbar */
+        /* NAVBAR */
         nav {
-            height: 75px;
-            background: white;
+            height: 78px;
+            background: rgba(255,255,255,0.96);
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 0 8%;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #f2e8df;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
+            font-family: 'Poppins', sans-serif;
             font-size: 23px;
-            font-weight: bold;
+            font-weight: 800;
+            color: var(--dark);
         }
 
         .orange {
-            color: #f47721;
+            color: var(--orange);
         }
 
         nav ul {
             display: flex;
             align-items: center;
             list-style: none;
-            gap: 30px;
+            gap: 32px;
         }
 
         nav ul li a {
             text-decoration: none;
-            color: #333;
-            font-size: 14px;
+            color: #555;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.3s;
         }
 
-        nav ul li a:hover {
-            color: #f47721;
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--orange);
         }
 
         .login-btn {
-            background: #f47721;
+            background: var(--orange);
             color: white !important;
-            padding: 11px 24px;
-            border-radius: 8px;
+            padding: 11px 25px;
+            border-radius: 30px;
+            transition: 0.3s;
         }
 
-        /* Beranda */
+        .login-btn:hover {
+            background: var(--orange-dark);
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
         .hero {
-            min-height: calc(100vh - 75px);
+            min-height: 620px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 50px 12%;
-            background: linear-gradient(120deg, white 55%, #fff0e5);
+            padding: 75px 10%;
+            background:
+                radial-gradient(circle at 85% 20%, #ffe2ca 0, transparent 25%),
+                linear-gradient(120deg, #fffaf5, #fff0e3);
+            position: relative;
+            overflow: hidden;
         }
 
         .hero-text {
-            max-width: 520px;
+            max-width: 540px;
+            z-index: 2;
         }
 
         .tagline {
-            color: #f47721;
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 18px;
+            display: inline-block;
+            color: var(--orange);
+            background: #fff0e4;
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
         }
 
         .hero-text h1 {
-            font-size: 60px;
-            margin-bottom: 18px;
-            line-height: 1.1;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(45px, 6vw, 68px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
         }
 
         .hero-text h1 span {
-            color: #f47721;
+            color: var(--orange);
         }
 
         .hero-text p {
-            font-size: 18px;
-            line-height: 1.7;
-            color: #666;
-            margin-bottom: 28px;
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 490px;
         }
 
         .btn {
             display: inline-block;
-            background: #f47721;
+            background: var(--orange);
             color: white;
             text-decoration: none;
-            padding: 14px 26px;
-            border-radius: 8px;
-            font-weight: bold;
+            padding: 15px 29px;
+            border-radius: 30px;
+            font-weight: 900;
+            box-shadow: 0 8px 20px #f4772135;
             transition: 0.3s;
         }
 
         .btn:hover {
-            background: #d96112;
-        }
-
-        .hero-image {
-            background: white;
-            padding: 35px;
-            border-radius: 25px;
-            font-size: 115px;
-            text-align: center;
-            box-shadow: 0 8px 30px #00000010;
+            background: var(--orange-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px #f4772145;
         }
 
         .info {
             display: flex;
             gap: 25px;
+            flex-wrap: wrap;
             margin-top: 35px;
             color: #777;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .info span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .check {
+            color: var(--orange);
+            font-size: 18px;
+        }
+
+        /* HERO IMAGE */
+        .hero-visual {
+            position: relative;
+            width: 430px;
+            height: 390px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .food-circle {
+            width: 310px;
+            height: 310px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 125px;
+            box-shadow: 0 20px 50px #d88b5330;
+            border: 12px solid #fff3e8;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .food-small {
+            position: absolute;
+            background: white;
+            border-radius: 20px;
+            padding: 14px 18px;
+            box-shadow: 0 8px 25px #00000012;
+            font-size: 27px;
+        }
+
+        .food-small.one {
+            top: 25px;
+            right: 15px;
+        }
+
+        .food-small.two {
+            bottom: 30px;
+            left: 5px;
+        }
+
+        .food-small.three {
+            bottom: 35px;
+            right: 5px;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 75px 10%;
+            background: white;
+            text-align: center;
+        }
+
+        .section-tag {
+            color: var(--orange);
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .features h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: var(--gray);
+            margin-bottom: 40px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            padding: 30px 22px;
+            background: #fffaf5;
+            border: 1px solid #f5e9de;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px #0000000c;
+        }
+
+        .feature-icon {
+            width: 65px;
+            height: 65px;
+            background: #ffead9;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 18px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* CTA */
+        .cta {
+            margin: 65px 10%;
+            padding: 45px 30px;
+            background: linear-gradient(120deg, #f47721, #ff9b50);
+            border-radius: 25px;
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            margin-bottom: 25px;
+            color: #fff5eb;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--orange);
+            box-shadow: none;
+        }
+
+        .cta .btn:hover {
+            background: #fff1e5;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #292929;
+            color: white;
+            padding: 28px 10%;
+            text-align: center;
             font-size: 13px;
         }
 
+        footer span {
+            color: #ff9b50;
+        }
+
+        /* RESPONSIVE */
         @media (max-width: 768px) {
             nav {
                 padding: 0 20px;
+                height: 70px;
+            }
+
+            .logo {
+                font-size: 19px;
             }
 
             nav ul {
-                gap: 12px;
+                gap: 13px;
+            }
+
+            nav ul li a {
+                font-size: 12px;
+            }
+
+            .login-btn {
+                padding: 8px 13px;
             }
 
             .hero {
                 flex-direction: column;
                 text-align: center;
-                justify-content: center;
-                padding: 50px 20px;
+                padding: 60px 22px;
             }
 
-            .hero-text h1 {
-                font-size: 43px;
-            }
-
-            .hero-image {
-                font-size: 75px;
-                margin-top: 40px;
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
             }
 
             .info {
                 justify-content: center;
-                flex-wrap: wrap;
+            }
+
+            .hero-visual {
+                width: 100%;
+                max-width: 390px;
+                height: 330px;
+                margin-top: 35px;
+            }
+
+            .food-circle {
+                width: 245px;
+                height: 245px;
+                font-size: 95px;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                padding: 55px 22px;
+            }
+
+            .cta {
+                margin: 45px 20px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            nav ul {
+                gap: 9px;
+            }
+
+            nav ul li a {
+                font-size: 11px;
+            }
+
+            .login-btn {
+                padding: 7px 10px;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
             }
         }
     </style>
@@ -166,31 +437,32 @@
 
 <body>
 
-    <!-- Navbar -->
+    <!-- NAVBAR -->
     <nav>
         <div class="logo">
             🍴 <span class="orange">Canteen</span> Go
         </div>
 
         <ul>
-            <li><a href="index.html" class="orange">Beranda</a></li>
+            <li><a href="index.html" class="active">Beranda</a></li>
             <li><a href="menu.html">Menu</a></li>
-            <li><a href="#">Tentang</a></li>
-            <li><a href="login.html" class="login-btn">Login</a></li>
+            <li><a href="#">bantuan</a></li>
+            <li><a href="../admin/login.html" class="login-btn">Login</a></li>
         </ul>
     </nav>
 
-    <!-- Beranda -->
+    <!-- HERO -->
     <section class="hero">
 
         <div class="hero-text">
 
             <div class="tagline">
-                SELAMAT DATANG DI CANTEEN GO
+                 SELAMAT DATANG DI CANTEEN GO
             </div>
 
             <h1>
-                Canteen <span>Go</span>
+                Lapar? <br>
+                Tinggal <span>Pesan!</span>
             </h1>
 
             <p>
@@ -200,21 +472,93 @@
             </p>
 
             <a href="menu.html" class="btn">
-                Pesan Sekarang →
+                Jelajahi Menu →
             </a>
 
             <div class="info">
-                <span>✓ Mudah Dipesan</span>
-                <span>✓ Praktis dan Cepat</span>
+                <span><b class="check">✓</b> Mudah Dipesan</span>
+                <span><b class="check">✓</b> Praktis dan Cepat</span>
             </div>
 
         </div>
 
-        <div class="hero-image">
-            🍛 🥤 🍜
+        <div class="hero-visual">
+
+            <div class="food-circle">
+                🍛
+            </div>
+
+            <div class="food-small one">🥤</div>
+            <div class="food-small two">🍜</div>
+            <div class="food-small three">🍟</div>
+
         </div>
 
     </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <div class="section-tag">KENAPA CANTEEN GO?</div>
+
+        <h2>Pesan Makanan Lebih Praktis</h2>
+
+        <p class="section-desc">
+            Semua kebutuhan pesan makanan kantin dalam satu tempat.
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">🍽️</div>
+                <h3>Pilihan Menu</h3>
+                <p>
+                    Lihat berbagai pilihan makanan dan minuman
+                    favoritmu dengan mudah.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛒</div>
+                <h3>Pemesanan Mudah</h3>
+                <p>
+                    Tambahkan menu ke keranjang dan pesan
+                    tanpa perlu antre panjang.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Lebih Praktis</h3>
+                <p>
+                    Pesan makanan lebih awal dan ambil
+                    pesananmu di kantin.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+
+        <h2>Sudah Tahu Mau Makan Apa?</h2>
+
+        <p>
+            Yuk, pilih makanan favoritmu sekarang!
+        </p>
+
+        <a href="menu.html" class="btn">
+            Pesan Sekarang →
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 <span>Canteen Go</span>. All Rights Reserved.
+    </footer>
 
 </body>
 </html>

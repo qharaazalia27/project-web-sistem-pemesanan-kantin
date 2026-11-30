@@ -6,78 +6,220 @@
 <title>Keranjang - Canteen Go</title>
 
 <style>
-
-body{
-    font-family:Arial,sans-serif;
-    background:#f7f7f7;
-    padding:30px;
+* {
+    box-sizing: border-box;
 }
 
-.container{
-    max-width:900px;
-    margin:auto;
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    padding: 30px;
+    color: #222;
 }
 
-h1{
-    margin-bottom:20px;
+.container {
+    max-width: 900px;
+    margin: auto;
 }
 
-.item{
-    background:white;
-    padding:20px;
-    margin-bottom:15px;
-    border-radius:12px;
-    box-shadow:0 3px 10px rgba(0,0,0,.08);
-    display:flex;
-    justify-content:space-between;
+h1 {
+    margin-bottom: 25px;
 }
 
-.total{
-    background:white;
-    padding:20px;
-    border-radius:12px;
-    font-size:20px;
-    font-weight:bold;
+.item {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
 }
 
-.btn{
-    display:inline-block;
-    margin-top:20px;
-    text-decoration:none;
-    background:#f47721;
-    color:white;
-    padding:12px 20px;
-    border-radius:8px;
+.item-info h3 {
+    margin-bottom: 8px;
 }
 
+.item-info p {
+    color: #777;
+    font-size: 14px;
+}
+
+.jumlah {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.jumlah button {
+    border: none;
+    background: #f47721;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.hapus {
+    background: #e53935 !important;
+}
+
+.total {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    margin-right: 10px;
+    text-decoration: none;
+    background: #f47721;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+.btn:hover {
+    background: #d96112;
+}
+
+.kosong {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    color: #777;
+}
+
+@media (max-width: 500px) {
+    .item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
 </style>
 
 </head>
+
 <body>
 
 <div class="container">
 
     <h1>🛒 Keranjang</h1>
 
-    <div class="item">
-        <span>Nasi Ayam Geprek</span>
-        <span>Rp15.000</span>
-    </div>
-
-    <div class="item">
-        <span>Es Teh Manis</span>
-        <span>Rp5.000</span>
-    </div>
+    <div id="daftarKeranjang"></div>
 
     <div class="total">
-        Total : Rp20.000
+        Total : <span id="total">Rp0</span>
     </div>
 
-    <a href="checkout.html" class="btn">
-        Checkout
-    </a>
+    <a href="menu.html" class="btn">Tambah Menu</a>
 
+    <a href="./checkout.html" class="btn">Checkout</a>
 </div>
+
+<script>
+
+let keranjang = JSON.parse(localStorage.getItem("keranjang")) || [];
+
+function tampilkanKeranjang() {
+
+    const daftar = document.getElementById("daftarKeranjang");
+    const totalElement = document.getElementById("total");
+
+    daftar.innerHTML = "";
+
+    let total = 0;
+
+    if (keranjang.length === 0) {
+
+        daftar.innerHTML = `
+            <div class="kosong">
+                <h3>Keranjang masih kosong 🛒</h3>
+                <p>Silakan pilih menu makanan atau minuman terlebih dahulu.</p>
+            </div>
+        `;
+
+    } else {
+
+        keranjang.forEach((item, index) => {
+
+            let subtotal = item.harga * item.jumlah;
+
+            total += subtotal;
+
+            daftar.innerHTML += `
+                <div class="item">
+
+                    <div class="item-info">
+                        <h3>${item.nama}</h3>
+                        <p>Harga: Rp${item.harga.toLocaleString("id-ID")}</p>
+                        <p>Subtotal: Rp${subtotal.toLocaleString("id-ID")}</p>
+                    </div>
+
+                    <div class="jumlah">
+
+                        <button onclick="ubahJumlah(${index}, -1)">-</button>
+
+                        <span>${item.jumlah}</span>
+
+                        <button onclick="ubahJumlah(${index}, 1)">+</button>
+
+                        <button class="hapus" onclick="hapusItem(${index})">
+                            Hapus
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+
+        });
+
+    }
+
+    totalElement.textContent = "Rp" + total.toLocaleString("id-ID");
+
+}
+
+function ubahJumlah(index, perubahan) {
+
+    keranjang[index].jumlah += perubahan;
+
+    if (keranjang[index].jumlah <= 0) {
+        keranjang.splice(index, 1);
+    }
+
+    simpanKeranjang();
+
+}
+
+function hapusItem(index) {
+
+    keranjang.splice(index, 1);
+
+    simpanKeranjang();
+
+}
+
+function simpanKeranjang() {
+
+    localStorage.setItem("keranjang", JSON.stringify(keranjang));
+
+    tampilkanKeranjang();
+
+}
+
+tampilkanKeranjang();
+
+</script>
 
 </body>
 </html>
