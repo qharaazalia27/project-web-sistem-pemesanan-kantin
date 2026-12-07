@@ -1,3 +1,123 @@
+<?php
+include "../koneksi.php";
+
+$error = "";
+
+// PROSES CHECKOUT
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $nama = trim($_POST["nama"] ?? "");
+    $meja = trim($_POST["meja"] ?? "");
+    $catatan = trim($_POST["catatan"] ?? "");
+    $items = json_decode($_POST["items_json"] ?? "", true);
+
+    if ($nama === "" || $meja === "" || !is_array($items) || count($items) === 0) {
+        $error = "Data pesanan tidak lengkap.";
+    } else {
+
+        $total = 0;
+        $itemsValid = [];
+
+        // Validasi dan hitung total di server
+        foreach ($items as $item) {
+
+            $namaMenu = trim($item["nama"] ?? "");
+            $harga = (float) ($item["harga"] ?? 0);
+            $jumlah = (int) ($item["jumlah"] ?? 0);
+
+            if ($namaMenu === "" || $harga <= 0 || $jumlah <= 0) {
+                $error = "Data menu tidak valid.";
+                break;
+            }
+
+            $subtotal = $harga * $jumlah;
+            $total += $subtotal;
+
+            $itemsValid[] = [
+                "nama" => $namaMenu,
+                "harga" => $harga,
+                "jumlah" => $jumlah,
+                "subtotal" => $subtotal
+            ];
+        }
+
+        if ($error === "") {
+
+            // Mulai transaksi database
+            mysqli_begin_transaction($conn);
+
+            try {
+
+                // Simpan data utama pesanan
+                $queryPesanan = "INSERT INTO pesanan
+                    (nama_pembeli, nomor_meja, catatan, total, status)
+                    VALUES (?, ?, ?, ?, 'menunggu')";
+
+                $stmtPesanan = mysqli_prepare($conn, $queryPesanan);
+
+                mysqli_stmt_bind_param(
+                    $stmtPesanan,
+                    "sssd",
+                    $nama,
+                    $meja,
+                    $catatan,
+                    $total
+                );
+
+                if (!mysqli_stmt_execute($stmtPesanan)) {
+                    throw new Exception("Gagal menyimpan pesanan.");
+                }
+
+                $id_pesanan = mysqli_insert_id($conn);
+
+                // Simpan setiap menu ke detail_pesanan
+                $queryDetail = "INSERT INTO detail_pesanan
+                    (id_pesanan, id_menu, nama_menu, harga, jumlah, subtotal)
+                    VALUES (?, NULL, ?, ?, ?, ?)";
+
+                $stmtDetail = mysqli_prepare($conn, $queryDetail);
+
+                foreach ($itemsValid as $item) {
+
+                    $namaMenu = $item["nama"];
+                    $harga = $item["harga"];
+                    $jumlah = $item["jumlah"];
+                    $subtotal = $item["subtotal"];
+
+                    mysqli_stmt_bind_param(
+                        $stmtDetail,
+                        "isdid",
+                        $id_pesanan,
+                        $namaMenu,
+                        $harga,
+                        $jumlah,
+                        $subtotal
+                    );
+
+                    if (!mysqli_stmt_execute($stmtDetail)) {
+                        throw new Exception("Gagal menyimpan detail pesanan.");
+                    }
+                }
+
+                // Semua berhasil, simpan transaksi
+                mysqli_commit($conn);
+
+                // Kosongkan keranjang dan pindah ke halaman berhasil
+                echo "<script>
+                    localStorage.removeItem('keranjang');
+                    window.location.href = 'pesanan-berhasil.html';
+                </script>";
+                exit;
+
+           } catch (Throwable $e) {
+
+               mysqli_rollback($conn);
+               $error = "Pesanan gagal disimpan. Silakan coba lagi.";
+           }
+        }
+    }
+}
+?>
 
 <!DOCTYPE html>
 <html lang="id">
@@ -186,6 +306,14 @@
             font-weight: bold;
         }
 
+        .error {
+            background: #ffe5e5;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
         footer {
             background: #34271f;
             color: white;
@@ -239,6 +367,12 @@
 
         <h3 class="section-title">Ringkasan Pesanan</h3>
 
+        <?php if ($error !== ""): ?>
+            <div class="error">
+                <?php echo htmlspecialchars($error); ?>
+            </div>
+        <?php endif; ?>
+
         <div class="ringkasan">
             <div id="daftarPesanan"></div>
 
@@ -250,11 +384,14 @@
 
         <h3 class="section-title">Data Pembeli</h3>
 
-        <form id="formCheckout">
+        <form id="formCheckout" method="POST">
+
+            <input type="hidden" name="items_json" id="itemsJson">
 
             <label for="nama">Nama Pembeli</label>
             <input
                 type="text"
+                name="nama"
                 id="nama"
                 placeholder="Masukkan nama kamu"
                 required
@@ -263,6 +400,7 @@
             <label for="meja">Nomor Meja</label>
             <input
                 type="text"
+                name="meja"
                 id="meja"
                 placeholder="Contoh: 2"
                 required
@@ -270,6 +408,7 @@
 
             <label for="catatan">Catatan Pesanan</label>
             <textarea
+                name="catatan"
                 id="catatan"
                 rows="4"
                 placeholder="Contoh: Tidak pakai sambal (opsional)"
@@ -328,13 +467,18 @@
         tampilkanPesanan();
 
         document.getElementById("formCheckout").addEventListener("submit", function(event) {
-            event.preventDefault();
 
             if (keranjang.length === 0) {
+                event.preventDefault();
                 alert("Keranjang masih kosong!");
                 return;
             }
 
+            // Kirim isi keranjang ke PHP
+            document.getElementById("itemsJson").value =
+                JSON.stringify(keranjang);
+
+            // Simpan ringkasan untuk halaman berhasil
             const pesanan = {
                 nama: document.getElementById("nama").value,
                 meja: document.getElementById("meja").value,
@@ -343,10 +487,12 @@
                 total: total
             };
 
-            localStorage.setItem("pesananTerakhir", JSON.stringify(pesanan));
-            localStorage.removeItem("keranjang");
+            localStorage.setItem(
+                "pesananTerakhir",
+                JSON.stringify(pesanan)
+            );
 
-            window.location.href = "pesanan-berhasil.html";
+            // Form dikirim ke PHP
         });
     </script>
 
