@@ -3,14 +3,13 @@ include "../koneksi.php";
 
 $error = "";
 
-// Ambil ID menu dari URL
+
 $id_menu = (int) ($_GET["id"] ?? $_POST["id_menu"] ?? 0);
 
 if ($id_menu <= 0) {
     die("ID menu tidak valid.");
 }
 
-// Ambil data menu
 $query = "SELECT * FROM menu WHERE id_menu = ?";
 $stmt = mysqli_prepare($conn, $query);
 mysqli_stmt_bind_param($stmt, "i", $id_menu);
