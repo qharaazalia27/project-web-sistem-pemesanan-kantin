@@ -238,7 +238,7 @@ button.hapus:hover {
 
     <h1>Data Pesanan</h1>
 
-    <a href="dashboar_admin.php" class="back">
+    <a href="dashboard_admin.php" class="back">
         ← Kembali ke Dashboard
     </a>
 
