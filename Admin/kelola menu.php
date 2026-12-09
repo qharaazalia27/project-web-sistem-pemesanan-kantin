@@ -172,7 +172,7 @@ body{
         🍴 <span class="orange">Canteen</span> Go
     </div>
 
-    <a href="dashboard%20admin.html" class="back-btn">
+    <a href="dashboard_admin.php" class="back-btn">
         ← Dashboard
     </a>
 
