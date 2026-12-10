@@ -1,20 +1,15 @@
 <?php
 $host = "localhost";
 $user = "root";
-$password = "123456";
 $database = "db_kantin";
-$port = 3308;
 
-$conn = mysqli_connect(
-    $host,
-    $user,
-    $password,
-    $database,
-    $port
-);
-
-if (!$conn) {
-    die("Koneksi database gagal: " . mysqli_connect_error());
+try {
+    $conn = mysqli_connect($host, $user, "", $database, 3308);
+} catch (mysqli_sql_exception $e) {
+    try {
+        $conn = mysqli_connect($host, $user, "123456", $database, 3306);
+    } catch (mysqli_sql_exception $e2) {
+        die("Koneksi database gagal: " . $e2->getMessage());
+    }
 }
-
 ?>

@@ -1,0 +1,87 @@
+<?php
+include "../koneksi.php";
+
+if(isset($_POST['simpan'])){
+
+    $nama = $_POST['nama_menu'];
+    $harga = $_POST['harga'];
+    $stok = $_POST['stok'];
+    $status = $_POST['status'];
+
+    $gambar = $_FILES['gambar']['name'];
+
+    move_uploaded_file(
+        $_FILES['gambar']['tmp_name'],
+        "../images/".$gambar
+    );
+
+    mysqli_query($conn,"
+        INSERT INTO menu(nama_menu,harga,stok,status,gambar)
+        VALUES('$nama','$harga','$stok','$status','$gambar')
+    ");
+
+    header("Location: kelola menu.php");
+    exit;
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tambah Menu</title>
+<style>
+body{background:#f7f7f7;font-family:Arial;}
+.box{
+    max-width:600px;
+    margin:40px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+}
+input,select{
+    width:100%;
+    padding:12px;
+    margin:8px 0 15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#f47721;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Tambah Menu Baru</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="text" name="nama_menu" placeholder="Nama Menu" required>
+
+        <input type="number" name="harga" placeholder="Harga" required>
+
+        <input type="number" name="stok" placeholder="Stok" required>
+
+        <select name="status">
+            <option>Tersedia</option>
+            <option>Habis</option>
+        </select>
+
+        <input type="file" name="gambar">
+
+        <button type="submit" name="simpan">
+            Simpan Menu
+        </button>
+
+    </form>
+</div>
+
+</body>
+</html>

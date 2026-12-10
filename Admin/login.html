@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Penjual - Canteen Go</title>
+
     <style>
         * {
             margin: 0;
@@ -20,7 +22,6 @@
             flex-direction: column;
         }
 
-        /* Navbar */
         nav {
             height: 75px;
             background: white;
@@ -57,7 +58,6 @@
             color: #f47721;
         }
 
-        /* Area Form Login */
         .login-wrapper {
             flex: 1;
             display: flex;
@@ -149,6 +149,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- Navbar -->
@@ -156,9 +157,10 @@
         <div class="logo">
             🍴 <span class="orange">Canteen</span> Go
         </div>
+
         <ul>
-            <li><a href="index.html">Beranda</a></li>
-            <li><a href="menu.html">Menu</a></li>
+            <li><a href="../index.html">Beranda</a></li>
+            <li><a href="../menu.html">Menu</a></li>
             <li><a href="#">Tentang</a></li>
         </ul>
     </nav>
@@ -166,6 +168,7 @@
     <!-- Box Login -->
     <div class="login-wrapper">
         <div class="login-card">
+
             <div class="login-header">
                 <h2>Login <span class="orange">Penjual</span></h2>
                 <p>Masuk untuk mengelola menu dan pesanan kantin</p>
@@ -174,24 +177,32 @@
             <form onsubmit="prosesLogin(event)">
                 <div class="form-group">
                     <label for="username">Username</label>
-                    <input type="text" id="username" placeholder="Masukkan username" required>
+                    <input type="text" id="username"
+                        placeholder="Masukkan username" required>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" placeholder="Masukkan password" required>
+                    <input type="password" id="password"
+                        placeholder="Masukkan password" required>
                 </div>
 
-                <button type="submit" class="btn-login">Login →</button>
+                <button type="submit" class="btn-login">
+                    Login →
+                </button>
             </form>
 
-            <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+            <a href="../index.html" class="back-link">
+                ← Kembali ke Beranda
+            </a>
+
         </div>
     </div>
 
     <script>
         function prosesLogin(event) {
             event.preventDefault();
+
             const user = document.getElementById('username').value;
             const pass = document.getElementById('password').value;
 
