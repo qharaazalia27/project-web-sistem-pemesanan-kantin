@@ -1,32 +1,33 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Keranjang - Canteen Go</title>
+   <html lang="id">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+  <title>Keranjang - Canteen Go</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+  <style>
+     * {
+         box-sizing: border-box;
+       }
 
-body {
+    body {
     font-family: Arial, sans-serif;
     background: #f7f7f7;
     padding: 30px;
     color: #222;
-}
+     }
 
-.container {
+    .container {
     max-width: 900px;
     margin: auto;
-}
+    }
 
-h1 {
+    h1 {
     margin-bottom: 25px;
-}
+    }
 
-.item {
+    .item {
     background: white;
     padding: 20px;
     margin-bottom: 15px;
@@ -36,46 +37,46 @@ h1 {
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-}
+    }
 
-.item-info h3 {
+    .item-info h3 {
     margin-bottom: 8px;
-}
+     }
 
-.item-info p {
+    .item-info p {
     color: #777;
     font-size: 14px;
-}
+    }
 
-.jumlah {
+    .jumlah {
     display: flex;
     align-items: center;
     gap: 10px;
-}
+    }
 
-.jumlah button {
+    .jumlah button {
     border: none;
     background: #f47721;
     color: white;
     padding: 7px 12px;
     border-radius: 6px;
     cursor: pointer;
-}
+    }
 
-.hapus {
+    .hapus {
     background: #e53935 !important;
-}
+    }
 
-.total {
+    .total {
     background: white;
     padding: 20px;
     border-radius: 12px;
     font-size: 20px;
     font-weight: bold;
     margin-top: 20px;
-}
+    }
 
-.btn {
+    .btn {
     display: inline-block;
     margin-top: 20px;
     margin-right: 10px;
@@ -84,19 +85,19 @@ h1 {
     color: white;
     padding: 12px 20px;
     border-radius: 8px;
-}
+    }
 
-.btn:hover {
+    .btn:hover {
     background: #d96112;
-}
+    }
 
-.kosong {
+    .kosong {
     background: white;
     padding: 25px;
     border-radius: 12px;
     text-align: center;
     color: #777;
-}
+    }
 
 @media (max-width: 500px) {
     .item {
@@ -104,26 +105,26 @@ h1 {
         align-items: flex-start;
     }
 }
-</style>
+   </style>
 
-</head>
+       </head>
 
-<body>
+ <body>
 
-<div class="container">
+   <div class="container">
 
-    <h1>🛒 Keranjang</h1>
+      <h1>🛒 Keranjang</h1>
 
-    <div id="daftarKeranjang"></div>
+       <div id="daftarKeranjang"></div>
 
-    <div class="total">
+       <div class="total">
         Total : <span id="total">Rp0</span>
-    </div>
+       </div>
 
-    <a href="menu.html" class="btn">Tambah Menu</a>
+           <a href="menu.html" class="btn">Tambah Menu</a>
 
-    <a href="./checkout.html" class="btn">Checkout</a>
-</div>
+           <a href="checkout.php" class="btn">Checkout</a>
+       </div>
 
 <script>
 

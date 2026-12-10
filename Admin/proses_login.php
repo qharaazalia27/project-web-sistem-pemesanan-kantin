@@ -18,7 +18,7 @@ if ($admin && password_verify($password, $admin["password"])) {
     $_SESSION["id_admin"] = $admin["id_admin"];
     $_SESSION["nama_admin"] = $admin["nama_admin"];
 
-    header("Location: dashboard admin.html");
+    header("Location: /canteengo/Admin/dashboard_admin.php");
     exit;
 } else {
     echo "<script>
