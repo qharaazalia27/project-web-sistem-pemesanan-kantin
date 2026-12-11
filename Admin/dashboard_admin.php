@@ -1,7 +1,6 @@
 <?php
 include "../koneksi.php";
 
-// TOTAL PESANAN
 $queryPesanan = mysqli_query($conn, "
     SELECT COUNT(*) AS total_pesanan
     FROM pesanan
@@ -11,8 +10,7 @@ $dataPesanan = mysqli_fetch_assoc($queryPesanan);
 $totalPesanan = $dataPesanan["total_pesanan"] ?? 0;
 
 
-// TOTAL PENDAPATAN
-// Hanya menghitung pesanan yang sudah selesai
+
 $queryPendapatan = mysqli_query($conn, "
     SELECT SUM(total) AS total_pendapatan
     FROM pesanan
@@ -23,7 +21,6 @@ $dataPendapatan = mysqli_fetch_assoc($queryPendapatan);
 $totalPendapatan = $dataPendapatan["total_pendapatan"] ?? 0;
 
 
-// MENU TERSEDIA
 $queryMenu = mysqli_query($conn, "
     SELECT COUNT(*) AS total_menu
     FROM menu
@@ -34,7 +31,6 @@ $dataMenu = mysqli_fetch_assoc($queryMenu);
 $totalMenu = $dataMenu["total_menu"] ?? 0;
 
 
-// PESANAN TERBARU
 $queryTerbaru = mysqli_query($conn, "
     SELECT
         p.id_pesanan,
@@ -244,10 +240,6 @@ table td {
     </div>
 
     <div class="menu">
-
-        <a href="dashboard%20admin.php">
-            🏠 Dashboard
-        </a>
 
         <a href="kelola%20menu.php">
             🍽 Kelola Menu

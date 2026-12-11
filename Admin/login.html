@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -69,7 +68,7 @@
         .login-card {
             background: white;
             width: 100%;
-            max-width: 400px;
+            max-width: 520px;
             padding: 40px 35px;
             border-radius: 20px;
             box-shadow: 0 8px 30px #00000010;
@@ -152,25 +151,18 @@
 
 <body>
 
-    <!-- Navbar -->
     <nav>
         <div class="logo">
             🍴 <span class="orange">Canteen</span> Go
         </div>
 
         <ul>
-<<<<<<< HEAD
-            <li><a href="../index.html">Beranda</a></li>
-            <li><a href="../menu.html">Menu</a></li>
-=======
-            <li><a href="../pembeli/index.html">Beranda</a></li>
-            <li><a href="../pembeli/menu.html">Menu</a></li>
->>>>>>> ba1d6f6a334cef70b134df03ce2bc7d7eb620f96
+            <li><a href="../Pembeli/index.html">Beranda</a></li>
+            <li><a href="../Pembeli/menu.html">Menu</a></li>
             <li><a href="#">Tentang</a></li>
         </ul>
     </nav>
 
-    <!-- Box Login -->
     <div class="login-wrapper">
         <div class="login-card">
 
@@ -179,70 +171,32 @@
                 <p>Masuk untuk mengelola menu dan pesanan kantin</p>
             </div>
 
-<<<<<<< HEAD
-            <form onsubmit="prosesLogin(event)">
+            <form action="proses_login.php" method="POST">
+
                 <div class="form-group">
                     <label for="username">Username</label>
-                    <input type="text" id="username"
+                    <input type="text" id="username" name="username"
                         placeholder="Masukkan username" required>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password"
+                    <input type="password" id="password" name="password"
                         placeholder="Masukkan password" required>
                 </div>
 
                 <button type="submit" class="btn-login">
                     Login →
                 </button>
+
             </form>
 
-            <a href="../index.html" class="back-link">
+            <a href="../Pembeli/index.html" class="back-link">
                 ← Kembali ke Beranda
             </a>
 
         </div>
     </div>
 
-    <script>
-        function prosesLogin(event) {
-            event.preventDefault();
-
-            const user = document.getElementById('username').value;
-            const pass = document.getElementById('password').value;
-
-            if (user === 'admin' && pass === 'admin123') {
-                window.location.href = 'dashboard adminss.html';
-            } else {
-                alert('Username atau Password salah! (Gunakan: admin / admin123)');
-            }
-        }
-    </script>
-
 </body>
 </html>
-=======
-          <form action="/canteengo/Admin/proses_login.php" method="POST"> 
-            <div class="form-group">
-              <label for="username">Username</label>
-                <input type="text" id="username" name="username"
-                   placeholder="Masukkan username" required>
-            </div>
-
-            <div class="form-group">
-              <label for="password">Password</label>
-                <input type="password" id="password" name="password"
-                   placeholder="Masukkan password" required>
-            </div>
-
-              <button type="submit" class="btn-login">Login →</button>
-         </form>
-
-             <a href="../Pembeli/index.html" class="back-link">← Kembali ke Beranda</a>
-        </div>
-    </div>
-
-</body>
-</html> 
->>>>>>> ba1d6f6a334cef70b134df03ce2bc7d7eb620f96
