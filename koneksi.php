@@ -1,4 +1,3 @@
-
 <?php
 $host = "localhost";
 $user = "root";
@@ -7,7 +6,7 @@ $database = "db_kantin";
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    // Laptop kamu: password 123456
+    
     $conn = mysqli_connect(
         $host,
         $user,
@@ -19,7 +18,6 @@ try {
 } catch (mysqli_sql_exception $e) {
 
     try {
-        // Laptop teman: tanpa password
         $conn = mysqli_connect(
             $host,
             $user,
