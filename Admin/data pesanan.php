@@ -77,6 +77,7 @@ $query = "
     SELECT
         p.id_pesanan,
         p.nama_pembeli,
+        p.catatan,
         p.total,
         p.status,
         p.tanggal_pesanan,
@@ -91,6 +92,7 @@ $query = "
     GROUP BY
         p.id_pesanan,
         p.nama_pembeli,
+        p.catatan,
         p.total,
         p.status,
         p.tanggal_pesanan
@@ -262,6 +264,7 @@ button.hapus:hover {
             <th>No</th>
             <th>Nama</th>
             <th>Menu</th>
+            <th>Catatan</th>
             <th>Total</th>
             <th>Status</th>
             <th>Ubah Status</th>
@@ -284,6 +287,14 @@ button.hapus:hover {
 
                     <td>
                         <?php echo htmlspecialchars($pesanan["menu_dipesan"] ?? "-"); ?>
+                    </td>
+
+                    <td>
+                       <?php
+                            echo !empty($pesanan["catatan"])
+                            ? nl2br(htmlspecialchars($pesanan["catatan"]))
+                         : "-";
+                       ?>
                     </td>
 
                     <td>
@@ -371,7 +382,7 @@ button.hapus:hover {
         <?php else: ?>
 
             <tr>
-                <td colspan="7">
+                <td colspan="8">
                     Belum ada pesanan masuk.
                 </td>
             </tr>
