@@ -4,7 +4,11 @@ include "../koneksi.php";
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+<<<<<<< HEAD
    
+=======
+
+>>>>>>> 225a3ee47b3f5a82b22f6bd26b0842dfd53db4c9
     $nama_menu = trim($_POST["nama_menu"] ?? "");
     $harga = (int) ($_POST["harga"] ?? 0);
 

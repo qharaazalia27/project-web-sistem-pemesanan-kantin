@@ -1,3 +1,9 @@
+<?php
+include "../koneksi.php";
+
+$queryMenu = "SELECT * FROM menu WHERE status = 'tersedia' ORDER BY id_menu DESC";
+$resultMenu = mysqli_query($conn, $queryMenu);
+?>
 
 <!DOCTYPE html>
 <html lang="id">
@@ -224,7 +230,7 @@
 
         <ul>
             <li><a href="index.html">Beranda</a></li>
-            <li><a href="menu.html" class="active">Menu</a></li>
+            <li><a href="menu.php" class="active">Menu</a></li>
             <li><a href="bantuan.html">Bantuan</a></li>
             <li><a href="keranjang.html" class="cart-link">🛒</a></li>
         </ul>
@@ -239,75 +245,66 @@
 
 
 
-    <div class="menu-container">
+    
+<div class="menu-container">
 
-        <div class="card">
-            <div class="food-image">
-                <img src="../images/ayam geprek.jpg" alt="Ayam Geprek">
-            </div>
-            <h3>Nasi Ayam Geprek</h3>
-            <div class="card-bottom">
-                <p class="price">Rp 15.000</p>
-                <button class="add-button" onclick="tambahKeranjang('Nasi Ayam Geprek', 15000)">+ Tambah</button>
-            </div>
-        </div>
+    <?php if (mysqli_num_rows($resultMenu) > 0): ?>
 
-        <div class="card">
-            <div class="food-image">
-                <img src="../images/mie goreng.jpg" alt="Mie Goreng">
-            </div>
-            <h3>Mie Goreng</h3>
-            <div class="card-bottom">
-                <p class="price">Rp 12.000</p>
-                <button class="add-button" onclick="tambahKeranjang('Mie Goreng', 12000)">+ Tambah</button>
-            </div>
-        </div>
+        <?php while ($menu = mysqli_fetch_assoc($resultMenu)): ?>
 
-        <div class="card">
-            <div class="food-image">
-                <img src="../images/bakso.jpeg" alt="Bakso">
-            </div>
-            <h3>Bakso</h3>
-            <div class="card-bottom">
-                <p class="price">Rp 13.000</p>
-                <button class="add-button" onclick="tambahKeranjang('Bakso', 13000)">+ Tambah</button>
-            </div>
-        </div>
+            <?php
+            $gambar = !empty($menu["gambar"])
+                ? "../images/" . rawurlencode(basename($menu["gambar"]))
+                : "";
+            ?>
 
-        <div class="card">
-            <div class="food-image">
-                <img src="../images/nasi goreng.jpg" alt="Nasi Goreng">
-            </div>
-            <h3>Nasi Goreng</h3>
-            <div class="card-bottom">
-                <p class="price">Rp 12.000</p>
-                <button class="add-button" onclick="tambahKeranjang('Nasi Goreng', 12000)">+ Tambah</button>
-            </div>
-        </div>
+            <div class="card">
 
-        <div class="card">
-            <div class="food-image">
-                <img src="../images/es teh.jpeg" alt="Es Teh Manis">
-            </div>
-            <h3>Es Teh Manis</h3>
-            <div class="card-bottom">
-                <p class="price">Rp 5.000</p>
-                <button class="add-button" onclick="tambahKeranjang('Es Teh Manis', 5000)">+ Tambah</button>
-            </div>
-        </div>
+                <div class="food-image">
+                    <?php if ($gambar): ?>
+                        <img
+                            src="<?php echo htmlspecialchars($gambar); ?>"
+                            alt="<?php echo htmlspecialchars($menu["nama_menu"]); ?>"
+                        >
+                    <?php else: ?>
+                        <div>Gambar belum tersedia</div>
+                    <?php endif; ?>
+                </div>
 
-        <div class="card">
-            <div class="food-image">
-                <img src="../images/ES-JERUK-murni.jpg" alt="Es Jeruk">
-            </div>
-            <h3>Es Jeruk</h3>
-            <div class="card-bottom">
-                <p class="price">Rp 7.000</p>
-                <button class="add-button" onclick="tambahKeranjang('Es Jeruk', 7000)">+ Tambah</button>
-            </div>
-        </div>
+                <h3>
+                    <?php echo htmlspecialchars($menu["nama_menu"]); ?>
+                </h3>
 
-    </div>
+                <div class="card-bottom">
+
+                    <p class="price">
+                        Rp <?php echo number_format($menu["harga"], 0, ",", "."); ?>
+                    </p>
+
+                    <button
+                        class="add-button"
+                        onclick="tambahKeranjang(
+                            <?php echo htmlspecialchars(json_encode($menu["nama_menu"]), ENT_QUOTES, 'UTF-8'); ?>,
+                            <?php echo (int)$menu["harga"]; ?>
+                        )"
+                    >
+                        + Tambah
+                    </button>
+
+                </div>
+
+            </div>
+
+        <?php endwhile; ?>
+
+    <?php else: ?>
+
+        <p>Belum ada menu tersedia.</p>
+
+    <?php endif; ?>
+
+</div>
+
 
     <footer>
         © 2026 Canteen Go. Pesan makanan jadi lebih mudah!

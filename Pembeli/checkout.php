@@ -360,7 +360,7 @@ footer {
 
     <ul>
         <li><a href="index.html">Beranda</a></li>
-        <li><a href="menu.html">Menu</a></li>
+        <li><a href="menu.php">Menu</a></li>
         <li><a href="bantuan.html">Bantuan</a></li>
         <li><a href="keranjang.html">🛒</a></li>
     </ul>
@@ -428,7 +428,7 @@ footer {
 
     </form>
 
-    <a href="menu.html" class="back-link">← Kembali ke Menu</a>
+    <a href="menu.php" class="back-link">← Kembali ke Menu</a>
 
 </div>
 
