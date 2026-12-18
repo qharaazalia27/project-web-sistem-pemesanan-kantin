@@ -4,6 +4,8 @@ include "../koneksi.php";
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    echo "FORM POST BERHASIL DIKIRIM";
+exit;
 
     $nama_menu = trim($_POST["nama_menu"] ?? "");
     $harga = (int) ($_POST["harga"] ?? 0);

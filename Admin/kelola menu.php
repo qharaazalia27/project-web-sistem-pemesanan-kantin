@@ -184,7 +184,7 @@ body{
 
         <h1>Kelola Menu</h1>
 
-        <a href="tambah%20menu.html" class="tambah">
+        <a href="tambah%20menu.php" class="tambah">
             + Tambah Menu
         </a>
 
